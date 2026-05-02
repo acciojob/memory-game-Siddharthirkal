@@ -1,13 +1,48 @@
+import React, { useState } from "react";
+import GameBoard from "./GameBoard";
 
-import React from "react";
-import './../styles/App.css';
+export default function App() {
+  const [level, setLevel] = useState(null);
 
-const App = () => {
   return (
     <div>
-        {/* Do not remove the main div */}
-    </div>
-  )
-}
+      <h1>Memory Game</h1>
 
-export default App
+      {!level && (
+        <div className="levels_container">
+          <label>
+            <input
+              type="radio"
+              id="easy"
+              name="level"
+              onChange={() => setLevel("easy")}
+            />
+            Easy
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              id="normal"
+              name="level"
+              onChange={() => setLevel("normal")}
+            />
+            Normal
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              id="hard"
+              name="level"
+              onChange={() => setLevel("hard")}
+            />
+            Hard
+          </label>
+        </div>
+      )}
+
+      {level && <GameBoard level={level} />}
+    </div>
+  );
+}
