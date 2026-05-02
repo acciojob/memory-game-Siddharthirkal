@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-const levelConfig = {
+const config = {
   easy: 8,
   normal: 16,
   hard: 32,
@@ -12,35 +12,35 @@ export default function GameBoard({ level }) {
   const [matched, setMatched] = useState([]);
 
   useEffect(() => {
-    const total = levelConfig[level];
+    const total = config[level];
     const pairs = total / 2;
 
-    let numbers = [];
+    let arr = [];
     for (let i = 1; i <= pairs; i++) {
-      numbers.push(i);
-      numbers.push(i);
+      arr.push(i);
+      arr.push(i);
     }
 
-    numbers.sort(() => Math.random() - 0.5);
+    arr.sort(() => Math.random() - 0.5);
 
-    setCells(numbers);
+    setCells(arr);
     setFlipped([]);
     setMatched([]);
   }, [level]);
 
-  const handleClick = (index) => {
+  const handleClick = (i) => {
     if (flipped.length === 2) return;
-    if (flipped.includes(index)) return;
-    if (matched.includes(index)) return;
+    if (flipped.includes(i)) return;
+    if (matched.includes(i)) return;
 
-    const newFlipped = [...flipped, index];
-    setFlipped(newFlipped);
+    const newFlip = [...flipped, i];
+    setFlipped(newFlip);
 
-    if (newFlipped.length === 2) {
-      const [i1, i2] = newFlipped;
+    if (newFlip.length === 2) {
+      const [a, b] = newFlip;
 
-      if (cells[i1] === cells[i2]) {
-        setMatched([...matched, i1, i2]);
+      if (cells[a] === cells[b]) {
+        setMatched([...matched, a, b]);
         setFlipped([]);
       } else {
         setTimeout(() => setFlipped([]), 500);
@@ -51,25 +51,24 @@ export default function GameBoard({ level }) {
   return (
     <div className="cells_container">
       {cells.map((num, i) => {
-        const isFlipped = flipped.includes(i) || matched.includes(i);
+        const show = flipped.includes(i) || matched.includes(i);
 
         return (
           <div
             key={i}
             onClick={() => handleClick(i)}
             style={{
-              display: "inline-block",
               width: "60px",
               height: "60px",
-              margin: "5px",
               border: "1px solid black",
-              textAlign: "center",
-              lineHeight: "60px",
+              display: "inline-flex",
+              justifyContent: "center",
+              alignItems: "center",
+              margin: "5px",
               cursor: "pointer",
-              fontSize: "20px",
             }}
           >
-            {isFlipped ? num : "?"}
+            {show ? num : ""}
           </div>
         );
       })}

@@ -6,39 +6,23 @@ export default function App() {
 
   return (
     <div>
-      <h1>Memory Game</h1>
+      {/* ✅ REQUIRED TEXT */}
+      <h1>Welcome!</h1>
 
       {!level && (
         <div className="levels_container">
-          <label>
-            <input
-              type="radio"
-              id="easy"
-              name="level"
-              onChange={() => setLevel("easy")}
-            />
+          {/* ✅ MUST BE BUTTONS */}
+          <button id="easy" onClick={() => setLevel("easy")}>
             Easy
-          </label>
+          </button>
 
-          <label>
-            <input
-              type="radio"
-              id="normal"
-              name="level"
-              onChange={() => setLevel("normal")}
-            />
+          <button id="normal" onClick={() => setLevel("normal")}>
             Normal
-          </label>
+          </button>
 
-          <label>
-            <input
-              type="radio"
-              id="hard"
-              name="level"
-              onChange={() => setLevel("hard")}
-            />
+          <button id="hard" onClick={() => setLevel("hard")}>
             Hard
-          </label>
+          </button>
         </div>
       )}
 
